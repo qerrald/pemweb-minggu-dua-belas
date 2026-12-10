@@ -7,52 +7,96 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+# Aplikasi Manajemen Data Pegawai — Laravel
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Project ini dibuat untuk memenuhi tugas praktikum framework Laravel dengan membangun aplikasi sederhana untuk mengelola data pegawai menggunakan database MySQL.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi ini menerapkan konsep **Model, View, Controller (MVC)** untuk mengelola data dan menampilkan informasi pegawai melalui antarmuka web.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tujuan Project
 
-## Learning Laravel
+1. Memahami proses pembuatan project Laravel.
+2. Menghubungkan Laravel dengan database MySQL.
+3. Memahami penggunaan Model dan Migration.
+4. Menerapkan konsep MVC dalam pengembangan aplikasi web.
+5. Mengimplementasikan proses penyimpanan dan pengambilan data dari database.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi yang Digunakan
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP
+- Laravel
+- MySQL
+- phpMyAdmin
+- XAMPP
+- Composer
+- Blade Template Engine
+- HTML
+- CSS
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Fitur Aplikasi
 
-## Agentic Development
+- Menampilkan daftar seluruh pegawai.
+- Menambahkan data pegawai baru.
+- Menginput nama, posisi, dan gaji pegawai.
+- Menyimpan data pegawai ke database MySQL.
+- Menampilkan data yang berhasil ditambahkan pada halaman utama.
+- Validasi input sebelum data disimpan.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Struktur Database
 
-```bash
-composer require laravel/boost --dev
+Nama database: `list-pegawai`
 
-php artisan boost:install
-```
+Nama tabel: `pegawais`
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+| Kolom | Tipe Data | Keterangan |
+|---|---|---|
+| id | BIGINT | Primary Key, Auto Increment |
+| nama | VARCHAR | Nama pegawai |
+| posisi | VARCHAR | Posisi atau jabatan pegawai |
+| gaji | BIGINT | Gaji pegawai |
+| created_at | TIMESTAMP | Waktu data dibuat |
+| updated_at | TIMESTAMP | Waktu data diperbarui |
 
-## Contributing
+Struktur tabel dibuat menggunakan fitur Migration Laravel.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Konsep MVC yang Diterapkan
 
-## Code of Conduct
+Project ini menggunakan konsep MVC untuk memisahkan pengelolaan data, tampilan, dan proses aplikasi.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Komponen | File | Fungsi |
+|---|---|---|
+| Model | `Pegawai.php` | Mengatur representasi dan pengelolaan data pegawai. |
+| View | `home.blade.php` | Menampilkan daftar pegawai. |
+| View | `create.blade.php` | Menampilkan form tambah pegawai. |
+| Controller | `PegawaiController.php` | Mengatur proses pengambilan dan penyimpanan data. |
+| Routing | `web.php` | Mengatur URL dan menghubungkan halaman dengan Controller. |
+| Migration | `create_pegawais_table.php` | Membuat struktur tabel pegawais pada database. |
 
-## Security Vulnerabilities
+## Struktur Project
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```text
+ct12-pegawai/
+│
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       └── PegawaiController.php
+│   │
+│   └── Models/
+│       └── Pegawai.php
+│
+├── database/
+│   └── migrations/
+│       └── create_pegawais_table.php
+│
+├── resources/
+│   └── views/
+│       ├── home.blade.php
+│       └── create.blade.php
+│
+├── routes/
+│   └── web.php
+│
+├── .env
+├── artisan
+└── composer.json
